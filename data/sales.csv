@@ -1,0 +1,281 @@
+sale_date,product,category,customer,segment,units,unit_price,revenue
+2026-01-02,"Laptop Pro 15""",Tecnología,Andrés Torres,Consumidor Final,3,1799,5397
+2026-01-03,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,2,726.53,1453.06
+2026-01-05,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,3,749,2247
+2026-01-07,Silla de Oficina Ejecutiva,Muebles,Empresa Andina S.A.,Empresarial,1,357.88,357.88
+2026-01-08,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,1,1799,1799
+2026-01-09,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,2,1655.08,3310.16
+2026-01-10,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,4,649,2596
+2026-01-12,"Monitor Ultrawide 34""",Tecnología,Startup Nova,PYMES,1,749,749
+2026-01-14,"Monitor Ultrawide 34""",Tecnología,Distribuidora Norte,PYMES,3,749,2247
+2026-01-16,"Monitor Ultrawide 34""",Tecnología,Andrés Torres,Consumidor Final,3,726.53,2179.59
+2026-01-16,"Monitor Ultrawide 34""",Tecnología,TechCorp Solutions,Empresarial,3,749,2247
+2026-01-19,"Monitor Ultrawide 34""",Tecnología,Startup Nova,PYMES,6,749,4494
+2026-01-20,"Laptop Pro 15""",Tecnología,Distribuidora Norte,PYMES,1,1709.05,1709.05
+2026-01-20,"Laptop Pro 15""",Tecnología,Empresa Andina S.A.,Empresarial,1,1799,1799
+2026-01-20,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,1,726.53,726.53
+2026-01-22,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,3,689.08,2067.24
+2026-01-24,Escritorio Ajustable en Altura,Muebles,María González,Consumidor Final,4,629.53,2518.12
+2026-01-24,"Laptop Pro 15""",Tecnología,Startup Nova,PYMES,1,1655.08,1655.08
+2026-01-25,Escritorio Ajustable en Altura,Muebles,María González,Consumidor Final,1,649,649
+2026-01-25,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,4,749,2996
+2026-01-27,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,4,689.08,2756.32
+2026-01-28,"Monitor Ultrawide 34""",Tecnología,Andrés Torres,Consumidor Final,4,689.08,2756.32
+2026-01-28,Silla de Oficina Ejecutiva,Muebles,TechCorp Solutions,Empresarial,10,389,3890
+2026-01-30,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,3,1655.08,4965.24
+2026-01-31,Cafetera Expreso Automática,Electrodomésticos,Laura Martínez,Consumidor Final,3,429,1287
+2026-01-31,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,2,389,778
+2026-02-02,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,4,689.08,2756.32
+2026-02-03,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,2,711.55,1423.1
+2026-02-09,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,3,649,1947
+2026-02-09,Escritorio Ajustable en Altura,Muebles,María González,Consumidor Final,5,649,3245
+2026-02-09,Silla de Oficina Ejecutiva,Muebles,Startup Nova,PYMES,5,369.55,1847.75
+2026-02-11,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,3,1799,5397
+2026-02-12,Escritorio Ajustable en Altura,Muebles,Empresa Andina S.A.,Empresarial,2,616.55,1233.1
+2026-02-12,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,3,711.55,2134.65
+2026-02-12,Silla de Oficina Ejecutiva,Muebles,María González,Consumidor Final,5,357.88,1789.4
+2026-02-13,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,5,711.55,3557.75
+2026-02-16,"Monitor Ultrawide 34""",Tecnología,Empresa Andina S.A.,Empresarial,4,749,2996
+2026-02-19,Cafetera Expreso Automática,Electrodomésticos,María González,Consumidor Final,6,394.68,2368.08
+2026-02-20,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,4,629.53,2518.12
+2026-02-23,"Monitor Ultrawide 34""",Tecnología,Startup Nova,PYMES,3,726.53,2179.59
+2026-02-24,"Laptop Pro 15""",Tecnología,María González,Consumidor Final,2,1799,3598
+2026-02-26,Silla de Oficina Ejecutiva,Muebles,María González,Consumidor Final,8,389,3112
+2026-02-27,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,3,649,1947
+2026-02-28,Silla de Oficina Ejecutiva,Muebles,María González,Consumidor Final,5,389,1945
+2026-03-01,"Monitor Ultrawide 34""",Tecnología,Empresa Andina S.A.,Empresarial,2,749,1498
+2026-03-02,Silla de Oficina Ejecutiva,Muebles,Andrés Torres,Consumidor Final,10,389,3890
+2026-03-02,Silla de Oficina Ejecutiva,Muebles,Empresa Andina S.A.,Empresarial,4,389,1556
+2026-03-06,Cafetera Expreso Automática,Electrodomésticos,Empresa Andina S.A.,Empresarial,2,429,858
+2026-03-10,"Laptop Pro 15""",Tecnología,Andrés Torres,Consumidor Final,3,1655.08,4965.24
+2026-03-11,Cafetera Expreso Automática,Electrodomésticos,Startup Nova,PYMES,7,429,3003
+2026-03-11,Escritorio Ajustable en Altura,Muebles,Andrés Torres,Consumidor Final,4,649,2596
+2026-03-12,Escritorio Ajustable en Altura,Muebles,Andrés Torres,Consumidor Final,5,616.55,3082.75
+2026-03-12,Escritorio Ajustable en Altura,Muebles,TechCorp Solutions,Empresarial,1,597.08,597.08
+2026-03-13,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,2,689.08,1378.16
+2026-03-14,Cafetera Expreso Automática,Electrodomésticos,Carlos Ramírez,Consumidor Final,2,429,858
+2026-03-14,Silla de Oficina Ejecutiva,Muebles,Andrés Torres,Consumidor Final,6,389,2334
+2026-03-15,Cafetera Expreso Automática,Electrodomésticos,Andrés Torres,Consumidor Final,2,416.13,832.26
+2026-03-18,Escritorio Ajustable en Altura,Muebles,TechCorp Solutions,Empresarial,2,649,1298
+2026-03-19,"Laptop Pro 15""",Tecnología,María González,Consumidor Final,3,1799,5397
+2026-03-19,Silla de Oficina Ejecutiva,Muebles,María González,Consumidor Final,4,389,1556
+2026-03-20,Silla de Oficina Ejecutiva,Muebles,Startup Nova,PYMES,2,377.33,754.66
+2026-03-23,Escritorio Ajustable en Altura,Muebles,TechCorp Solutions,Empresarial,3,649,1947
+2026-03-24,Cafetera Expreso Automática,Electrodomésticos,Andrés Torres,Consumidor Final,1,407.55,407.55
+2026-03-25,Escritorio Ajustable en Altura,Muebles,TechCorp Solutions,Empresarial,3,629.53,1888.59
+2026-03-25,"Laptop Pro 15""",Tecnología,Empresa Andina S.A.,Empresarial,3,1799,5397
+2026-03-26,Cafetera Expreso Automática,Electrodomésticos,Startup Nova,PYMES,6,429,2574
+2026-03-26,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,7,357.88,2505.16
+2026-03-28,"Laptop Pro 15""",Tecnología,María González,Consumidor Final,3,1655.08,4965.24
+2026-03-29,Cafetera Expreso Automática,Electrodomésticos,María González,Consumidor Final,3,394.68,1184.04
+2026-04-01,Cafetera Expreso Automática,Electrodomésticos,Andrés Torres,Consumidor Final,7,407.55,2852.85
+2026-04-02,Cafetera Expreso Automática,Electrodomésticos,Distribuidora Norte,PYMES,1,407.55,407.55
+2026-04-03,Cafetera Expreso Automática,Electrodomésticos,Empresa Andina S.A.,Empresarial,2,429,858
+2026-04-03,"Monitor Ultrawide 34""",Tecnología,Startup Nova,PYMES,5,749,3745
+2026-04-04,Cafetera Expreso Automática,Electrodomésticos,TechCorp Solutions,Empresarial,3,407.55,1222.65
+2026-04-04,"Laptop Pro 15""",Tecnología,Andrés Torres,Consumidor Final,3,1709.05,5127.15
+2026-04-04,"Monitor Ultrawide 34""",Tecnología,Startup Nova,PYMES,3,749,2247
+2026-04-05,Silla de Oficina Ejecutiva,Muebles,Distribuidora Norte,PYMES,7,389,2723
+2026-04-08,Cafetera Expreso Automática,Electrodomésticos,Empresa Andina S.A.,Empresarial,1,429,429
+2026-04-08,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,3,749,2247
+2026-04-09,Silla de Oficina Ejecutiva,Muebles,Laura Martínez,Consumidor Final,10,389,3890
+2026-04-13,Silla de Oficina Ejecutiva,Muebles,Andrés Torres,Consumidor Final,7,369.55,2586.85
+2026-04-14,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,5,749,3745
+2026-04-14,Silla de Oficina Ejecutiva,Muebles,TechCorp Solutions,Empresarial,6,357.88,2147.28
+2026-04-17,Silla de Oficina Ejecutiva,Muebles,Startup Nova,PYMES,2,357.88,715.76
+2026-04-19,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,3,357.88,1073.64
+2026-04-20,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,2,1709.05,3418.1
+2026-04-20,Silla de Oficina Ejecutiva,Muebles,Andrés Torres,Consumidor Final,9,389,3501
+2026-04-22,Silla de Oficina Ejecutiva,Muebles,TechCorp Solutions,Empresarial,2,389,778
+2026-04-24,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,9,377.33,3395.97
+2026-04-28,Escritorio Ajustable en Altura,Muebles,Empresa Andina S.A.,Empresarial,1,629.53,629.53
+2026-04-28,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,4,616.55,2466.2
+2026-05-04,Cafetera Expreso Automática,Electrodomésticos,María González,Consumidor Final,6,416.13,2496.78
+2026-05-04,Silla de Oficina Ejecutiva,Muebles,Distribuidora Norte,PYMES,2,389,778
+2026-05-06,Cafetera Expreso Automática,Electrodomésticos,Carlos Ramírez,Consumidor Final,7,407.55,2852.85
+2026-05-07,Silla de Oficina Ejecutiva,Muebles,Distribuidora Norte,PYMES,3,389,1167
+2026-05-08,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,2,726.53,1453.06
+2026-05-09,"Monitor Ultrawide 34""",Tecnología,Empresa Andina S.A.,Empresarial,5,726.53,3632.65
+2026-05-12,Escritorio Ajustable en Altura,Muebles,María González,Consumidor Final,4,649,2596
+2026-05-12,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,4,357.88,1431.52
+2026-05-14,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,1,1799,1799
+2026-05-14,"Laptop Pro 15""",Tecnología,Empresa Andina S.A.,Empresarial,2,1799,3598
+2026-05-14,"Laptop Pro 15""",Tecnología,María González,Consumidor Final,2,1799,3598
+2026-05-17,"Laptop Pro 15""",Tecnología,Startup Nova,PYMES,1,1799,1799
+2026-05-19,"Laptop Pro 15""",Tecnología,Distribuidora Norte,PYMES,2,1799,3598
+2026-05-20,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,10,389,3890
+2026-05-22,Escritorio Ajustable en Altura,Muebles,Distribuidora Norte,PYMES,3,649,1947
+2026-05-23,Silla de Oficina Ejecutiva,Muebles,TechCorp Solutions,Empresarial,4,357.88,1431.52
+2026-05-25,"Laptop Pro 15""",Tecnología,Empresa Andina S.A.,Empresarial,3,1799,5397
+2026-05-26,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,1,1799,1799
+2026-05-27,"Laptop Pro 15""",Tecnología,Distribuidora Norte,PYMES,2,1799,3598
+2026-05-27,"Laptop Pro 15""",Tecnología,Empresa Andina S.A.,Empresarial,3,1799,5397
+2026-05-28,Silla de Oficina Ejecutiva,Muebles,Laura Martínez,Consumidor Final,7,389,2723
+2026-05-29,Cafetera Expreso Automática,Electrodomésticos,Empresa Andina S.A.,Empresarial,4,429,1716
+2026-05-29,Silla de Oficina Ejecutiva,Muebles,María González,Consumidor Final,8,357.88,2863.04
+2026-05-29,Silla de Oficina Ejecutiva,Muebles,TechCorp Solutions,Empresarial,1,357.88,357.88
+2026-05-30,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,5,749,3745
+2026-05-30,Silla de Oficina Ejecutiva,Muebles,Andrés Torres,Consumidor Final,9,389,3501
+2026-05-31,Cafetera Expreso Automática,Electrodomésticos,Laura Martínez,Consumidor Final,5,407.55,2037.75
+2026-05-31,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,3,649,1947
+2026-06-01,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,1,389,389
+2026-06-05,Cafetera Expreso Automática,Electrodomésticos,Startup Nova,PYMES,5,429,2145
+2026-06-06,"Laptop Pro 15""",Tecnología,María González,Consumidor Final,1,1799,1799
+2026-06-07,Escritorio Ajustable en Altura,Muebles,Empresa Andina S.A.,Empresarial,5,597.08,2985.4
+2026-06-10,"Monitor Ultrawide 34""",Tecnología,Andrés Torres,Consumidor Final,6,749,4494
+2026-06-11,"Laptop Pro 15""",Tecnología,Distribuidora Norte,PYMES,3,1745.03,5235.09
+2026-06-12,Escritorio Ajustable en Altura,Muebles,TechCorp Solutions,Empresarial,4,616.55,2466.2
+2026-06-12,"Monitor Ultrawide 34""",Tecnología,TechCorp Solutions,Empresarial,3,749,2247
+2026-06-13,Cafetera Expreso Automática,Electrodomésticos,TechCorp Solutions,Empresarial,3,416.13,1248.39
+2026-06-13,"Laptop Pro 15""",Tecnología,Andrés Torres,Consumidor Final,3,1799,5397
+2026-06-14,Silla de Oficina Ejecutiva,Muebles,María González,Consumidor Final,7,389,2723
+2026-06-16,Cafetera Expreso Automática,Electrodomésticos,Laura Martínez,Consumidor Final,4,429,1716
+2026-06-16,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,2,649,1298
+2026-06-16,"Monitor Ultrawide 34""",Tecnología,Distribuidora Norte,PYMES,2,726.53,1453.06
+2026-06-24,Escritorio Ajustable en Altura,Muebles,Empresa Andina S.A.,Empresarial,3,616.55,1849.65
+2026-06-25,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,3,749,2247
+2026-06-25,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,10,389,3890
+2026-06-28,Cafetera Expreso Automática,Electrodomésticos,Laura Martínez,Consumidor Final,2,407.55,815.1
+2026-06-28,Escritorio Ajustable en Altura,Muebles,TechCorp Solutions,Empresarial,3,597.08,1791.24
+2026-06-30,"Laptop Pro 15""",Tecnología,Empresa Andina S.A.,Empresarial,2,1799,3598
+2026-06-30,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,8,389,3112
+2026-07-01,Cafetera Expreso Automática,Electrodomésticos,Andrés Torres,Consumidor Final,2,407.55,815.1
+2026-07-01,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,2,749,1498
+2026-07-02,"Laptop Pro 15""",Tecnología,Laura Martínez,Consumidor Final,1,1799,1799
+2026-07-02,Silla de Oficina Ejecutiva,Muebles,TechCorp Solutions,Empresarial,4,369.55,1478.2
+2026-07-03,Cafetera Expreso Automática,Electrodomésticos,Carlos Ramírez,Consumidor Final,6,429,2574
+2026-07-03,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,4,649,2596
+2026-07-04,"Laptop Pro 15""",Tecnología,Startup Nova,PYMES,1,1745.03,1745.03
+2026-07-05,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,5,629.53,3147.65
+2026-07-05,"Monitor Ultrawide 34""",Tecnología,Distribuidora Norte,PYMES,5,749,3745
+2026-07-05,"Monitor Ultrawide 34""",Tecnología,Empresa Andina S.A.,Empresarial,4,749,2996
+2026-07-06,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,3,629.53,1888.59
+2026-07-06,"Monitor Ultrawide 34""",Tecnología,Empresa Andina S.A.,Empresarial,2,711.55,1423.1
+2026-07-06,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,1,726.53,726.53
+2026-07-06,Silla de Oficina Ejecutiva,Muebles,Distribuidora Norte,PYMES,10,357.88,3578.8
+2026-07-08,Cafetera Expreso Automática,Electrodomésticos,Distribuidora Norte,PYMES,5,407.55,2037.75
+2026-07-08,"Laptop Pro 15""",Tecnología,Distribuidora Norte,PYMES,1,1799,1799
+2026-07-08,"Monitor Ultrawide 34""",Tecnología,TechCorp Solutions,Empresarial,2,749,1498
+2026-07-09,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,1,1799,1799
+2026-07-10,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,3,749,2247
+2026-07-16,Cafetera Expreso Automática,Electrodomésticos,Andrés Torres,Consumidor Final,8,407.55,3260.4
+2026-07-16,"Laptop Pro 15""",Tecnología,Distribuidora Norte,PYMES,2,1709.05,3418.1
+2026-07-19,Cafetera Expreso Automática,Electrodomésticos,María González,Consumidor Final,3,416.13,1248.39
+2026-07-20,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,6,689.08,4134.48
+2026-07-21,"Laptop Pro 15""",Tecnología,Andrés Torres,Consumidor Final,2,1799,3598
+2026-07-23,Silla de Oficina Ejecutiva,Muebles,Startup Nova,PYMES,5,369.55,1847.75
+2026-07-25,Escritorio Ajustable en Altura,Muebles,Startup Nova,PYMES,1,649,649
+2026-07-25,"Laptop Pro 15""",Tecnología,Distribuidora Norte,PYMES,3,1799,5397
+2026-07-25,"Laptop Pro 15""",Tecnología,TechCorp Solutions,Empresarial,2,1745.03,3490.06
+2026-07-25,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,6,711.55,4269.3
+2026-07-26,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,1,649,649
+2026-07-28,Silla de Oficina Ejecutiva,Muebles,María González,Consumidor Final,2,357.88,715.76
+2026-07-29,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,2,1709.05,3418.1
+2026-08-01,Escritorio Ajustable en Altura,Muebles,Carlos Ramírez,Consumidor Final,3,649,1947
+2026-08-03,"Laptop Pro 15""",Tecnología,TechCorp Solutions,Empresarial,2,1655.08,3310.16
+2026-08-05,"Monitor Ultrawide 34""",Tecnología,Distribuidora Norte,PYMES,6,749,4494
+2026-08-05,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,1,357.88,357.88
+2026-08-05,Silla de Oficina Ejecutiva,Muebles,Startup Nova,PYMES,10,389,3890
+2026-08-06,Escritorio Ajustable en Altura,Muebles,Andrés Torres,Consumidor Final,3,597.08,1791.24
+2026-08-07,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,6,711.55,4269.3
+2026-08-08,Cafetera Expreso Automática,Electrodomésticos,Andrés Torres,Consumidor Final,7,429,3003
+2026-08-08,"Monitor Ultrawide 34""",Tecnología,Andrés Torres,Consumidor Final,6,749,4494
+2026-08-09,Cafetera Expreso Automática,Electrodomésticos,Laura Martínez,Consumidor Final,5,429,2145
+2026-08-09,"Laptop Pro 15""",Tecnología,María González,Consumidor Final,2,1799,3598
+2026-08-09,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,3,749,2247
+2026-08-11,Escritorio Ajustable en Altura,Muebles,Startup Nova,PYMES,3,629.53,1888.59
+2026-08-11,"Laptop Pro 15""",Tecnología,Startup Nova,PYMES,3,1799,5397
+2026-08-21,"Monitor Ultrawide 34""",Tecnología,Distribuidora Norte,PYMES,5,711.55,3557.75
+2026-08-21,Silla de Oficina Ejecutiva,Muebles,Laura Martínez,Consumidor Final,6,389,2334
+2026-08-22,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,2,749,1498
+2026-08-23,"Laptop Pro 15""",Tecnología,María González,Consumidor Final,1,1799,1799
+2026-08-24,Silla de Oficina Ejecutiva,Muebles,Startup Nova,PYMES,3,377.33,1131.99
+2026-08-25,Cafetera Expreso Automática,Electrodomésticos,Startup Nova,PYMES,7,394.68,2762.76
+2026-08-25,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,8,369.55,2956.4
+2026-08-30,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,3,1799,5397
+2026-08-31,"Laptop Pro 15""",Tecnología,Laura Martínez,Consumidor Final,1,1799,1799
+2026-08-31,"Monitor Ultrawide 34""",Tecnología,TechCorp Solutions,Empresarial,5,749,3745
+2026-09-02,Escritorio Ajustable en Altura,Muebles,Startup Nova,PYMES,3,649,1947
+2026-09-02,Silla de Oficina Ejecutiva,Muebles,Laura Martínez,Consumidor Final,2,357.88,715.76
+2026-09-03,Cafetera Expreso Automática,Electrodomésticos,Empresa Andina S.A.,Empresarial,7,429,3003
+2026-09-04,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,3,649,1947
+2026-09-05,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,5,649,3245
+2026-09-06,Cafetera Expreso Automática,Electrodomésticos,María González,Consumidor Final,2,407.55,815.1
+2026-09-07,Escritorio Ajustable en Altura,Muebles,Carlos Ramírez,Consumidor Final,3,597.08,1791.24
+2026-09-08,"Monitor Ultrawide 34""",Tecnología,TechCorp Solutions,Empresarial,4,689.08,2756.32
+2026-09-10,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,5,649,3245
+2026-09-10,Silla de Oficina Ejecutiva,Muebles,Distribuidora Norte,PYMES,10,389,3890
+2026-09-11,Escritorio Ajustable en Altura,Muebles,Empresa Andina S.A.,Empresarial,3,649,1947
+2026-09-11,Silla de Oficina Ejecutiva,Muebles,Andrés Torres,Consumidor Final,2,357.88,715.76
+2026-09-12,Escritorio Ajustable en Altura,Muebles,María González,Consumidor Final,2,649,1298
+2026-09-12,Escritorio Ajustable en Altura,Muebles,María González,Consumidor Final,3,629.53,1888.59
+2026-09-15,"Laptop Pro 15""",Tecnología,Startup Nova,PYMES,3,1745.03,5235.09
+2026-09-16,"Laptop Pro 15""",Tecnología,Empresa Andina S.A.,Empresarial,3,1799,5397
+2026-09-16,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,4,689.08,2756.32
+2026-09-17,"Laptop Pro 15""",Tecnología,María González,Consumidor Final,3,1799,5397
+2026-09-20,Cafetera Expreso Automática,Electrodomésticos,Andrés Torres,Consumidor Final,5,407.55,2037.75
+2026-09-23,"Laptop Pro 15""",Tecnología,Startup Nova,PYMES,1,1799,1799
+2026-09-23,"Laptop Pro 15""",Tecnología,Startup Nova,PYMES,1,1799,1799
+2026-09-24,Escritorio Ajustable en Altura,Muebles,Startup Nova,PYMES,4,597.08,2388.32
+2026-09-25,Silla de Oficina Ejecutiva,Muebles,María González,Consumidor Final,6,377.33,2263.98
+2026-09-28,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,8,389,3112
+2026-09-29,Escritorio Ajustable en Altura,Muebles,María González,Consumidor Final,4,649,2596
+2026-09-29,Silla de Oficina Ejecutiva,Muebles,María González,Consumidor Final,6,369.55,2217.3
+2026-10-02,Cafetera Expreso Automática,Electrodomésticos,TechCorp Solutions,Empresarial,6,429,2574
+2026-10-05,Cafetera Expreso Automática,Electrodomésticos,TechCorp Solutions,Empresarial,4,429,1716
+2026-10-06,Silla de Oficina Ejecutiva,Muebles,Empresa Andina S.A.,Empresarial,10,369.55,3695.5
+2026-10-07,Escritorio Ajustable en Altura,Muebles,Distribuidora Norte,PYMES,4,649,2596
+2026-10-07,"Monitor Ultrawide 34""",Tecnología,TechCorp Solutions,Empresarial,6,749,4494
+2026-10-10,Cafetera Expreso Automática,Electrodomésticos,Carlos Ramírez,Consumidor Final,8,429,3432
+2026-10-12,Cafetera Expreso Automática,Electrodomésticos,Empresa Andina S.A.,Empresarial,4,394.68,1578.72
+2026-10-12,Escritorio Ajustable en Altura,Muebles,TechCorp Solutions,Empresarial,1,649,649
+2026-10-12,Silla de Oficina Ejecutiva,Muebles,Distribuidora Norte,PYMES,8,389,3112
+2026-10-17,Escritorio Ajustable en Altura,Muebles,María González,Consumidor Final,5,649,3245
+2026-10-18,Silla de Oficina Ejecutiva,Muebles,Startup Nova,PYMES,5,369.55,1847.75
+2026-10-21,Cafetera Expreso Automática,Electrodomésticos,María González,Consumidor Final,1,429,429
+2026-10-21,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,2,629.53,1259.06
+2026-10-21,"Laptop Pro 15""",Tecnología,Startup Nova,PYMES,1,1799,1799
+2026-10-24,"Monitor Ultrawide 34""",Tecnología,Carlos Ramírez,Consumidor Final,1,749,749
+2026-10-26,Cafetera Expreso Automática,Electrodomésticos,Laura Martínez,Consumidor Final,3,429,1287
+2026-10-27,Cafetera Expreso Automática,Electrodomésticos,TechCorp Solutions,Empresarial,1,429,429
+2026-10-29,"Monitor Ultrawide 34""",Tecnología,Distribuidora Norte,PYMES,2,689.08,1378.16
+2026-10-29,"Monitor Ultrawide 34""",Tecnología,Empresa Andina S.A.,Empresarial,3,749,2247
+2026-10-31,Escritorio Ajustable en Altura,Muebles,Carlos Ramírez,Consumidor Final,1,597.08,597.08
+2026-10-31,"Laptop Pro 15""",Tecnología,Startup Nova,PYMES,3,1799,5397
+2026-11-01,Silla de Oficina Ejecutiva,Muebles,Andrés Torres,Consumidor Final,9,377.33,3395.97
+2026-11-04,"Monitor Ultrawide 34""",Tecnología,Distribuidora Norte,PYMES,2,689.08,1378.16
+2026-11-05,"Monitor Ultrawide 34""",Tecnología,TechCorp Solutions,Empresarial,2,749,1498
+2026-11-07,Escritorio Ajustable en Altura,Muebles,Distribuidora Norte,PYMES,3,649,1947
+2026-11-07,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,2,749,1498
+2026-11-08,Cafetera Expreso Automática,Electrodomésticos,Distribuidora Norte,PYMES,4,429,1716
+2026-11-08,Silla de Oficina Ejecutiva,Muebles,Andrés Torres,Consumidor Final,3,389,1167
+2026-11-09,Silla de Oficina Ejecutiva,Muebles,Distribuidora Norte,PYMES,2,357.88,715.76
+2026-11-10,Escritorio Ajustable en Altura,Muebles,Distribuidora Norte,PYMES,4,629.53,2518.12
+2026-11-11,"Monitor Ultrawide 34""",Tecnología,TechCorp Solutions,Empresarial,3,749,2247
+2026-11-14,Cafetera Expreso Automática,Electrodomésticos,Startup Nova,PYMES,4,394.68,1578.72
+2026-11-14,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,2,711.55,1423.1
+2026-11-14,Silla de Oficina Ejecutiva,Muebles,Startup Nova,PYMES,3,369.55,1108.65
+2026-11-15,Cafetera Expreso Automática,Electrodomésticos,María González,Consumidor Final,8,429,3432
+2026-11-15,Escritorio Ajustable en Altura,Muebles,Empresa Andina S.A.,Empresarial,5,649,3245
+2026-11-16,Silla de Oficina Ejecutiva,Muebles,Laura Martínez,Consumidor Final,9,389,3501
+2026-11-18,Cafetera Expreso Automática,Electrodomésticos,Startup Nova,PYMES,3,429,1287
+2026-11-18,"Monitor Ultrawide 34""",Tecnología,María González,Consumidor Final,3,726.53,2179.59
+2026-11-19,Escritorio Ajustable en Altura,Muebles,Laura Martínez,Consumidor Final,3,597.08,1791.24
+2026-11-22,Silla de Oficina Ejecutiva,Muebles,Laura Martínez,Consumidor Final,9,389,3501
+2026-11-23,Escritorio Ajustable en Altura,Muebles,Startup Nova,PYMES,1,616.55,616.55
+2026-11-24,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,3,1799,5397
+2026-11-26,Silla de Oficina Ejecutiva,Muebles,TechCorp Solutions,Empresarial,8,389,3112
+2026-11-27,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,2,726.53,1453.06
+2026-11-29,"Laptop Pro 15""",Tecnología,Andrés Torres,Consumidor Final,2,1799,3598
+2026-11-30,Escritorio Ajustable en Altura,Muebles,Carlos Ramírez,Consumidor Final,2,649,1298
+2026-12-07,"Monitor Ultrawide 34""",Tecnología,Laura Martínez,Consumidor Final,3,749,2247
+2026-12-11,Silla de Oficina Ejecutiva,Muebles,TechCorp Solutions,Empresarial,4,389,1556
+2026-12-14,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,7,369.55,2586.85
+2026-12-15,Escritorio Ajustable en Altura,Muebles,María González,Consumidor Final,3,649,1947
+2026-12-15,Silla de Oficina Ejecutiva,Muebles,Startup Nova,PYMES,1,389,389
+2026-12-16,Silla de Oficina Ejecutiva,Muebles,Carlos Ramírez,Consumidor Final,4,377.33,1509.32
+2026-12-18,Escritorio Ajustable en Altura,Muebles,Startup Nova,PYMES,2,649,1298
+2026-12-18,"Laptop Pro 15""",Tecnología,Distribuidora Norte,PYMES,3,1709.05,5127.15
+2026-12-19,Escritorio Ajustable en Altura,Muebles,Andrés Torres,Consumidor Final,5,629.53,3147.65
+2026-12-20,"Laptop Pro 15""",Tecnología,Carlos Ramírez,Consumidor Final,1,1799,1799
+2026-12-20,"Monitor Ultrawide 34""",Tecnología,Andrés Torres,Consumidor Final,6,726.53,4359.18
