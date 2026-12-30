@@ -48,7 +48,7 @@ NVIDIA_API_KEY=nvapi-...
 NVIDIA_MODEL=qwen/qwen4-35b-a3b
 # Opcional: otro endpoint compatible.
 # NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
-# Clave para ver /entradas (mínimo 8 caracteres). Sin ella, el registro queda bloqueado.
+# Clave para ver /entradas (mínimo 8 caracteres). Opcional: si falta, se usa una clave integrada (solo se guarda su hash).
 ENTRIES_ACCESS_KEY=cambia-esta-clave
 # Opcional: ruta de la base SQLite del registro y del límite de consultas.
 # INSIGHTBI_ACCESS_DB=/ruta/compartida/access-log.db
@@ -163,7 +163,7 @@ Comprueba, entre otras cosas: que el validador bloquee escritura y `PRAGMA`; que
 - **`.env.local` no se sube al repo.** `.gitignore` excluye `.env`, `.env.local` y `.env.*` (solo se versiona `.env.local.example` con la clave vacía). En Vercel la clave se configura como variable de entorno del proyecto.
 - **Solo lectura en la base.** SQLite se abre con `readonly: true` y `query_only = ON`; las consultas se construyen con filtros parametrizados y el `sql` que propone el modelo nunca se ejecuta.
 - **Límite de consultas compartido.** `askQuestion` permite 5 consultas cada 15 minutos por IP. El contador se guarda en la tabla `rate_limits` de la base del registro (`data/access-log.db` en local, `/tmp/insightbi-access.db` en Vercel o la ruta de `INSIGHTBI_ACCESS_DB`). Todas las instancias que usen el mismo archivo comparten el límite. En Vercel `/tmp` es efímero y propio de cada instancia; para compartir el límite entre instancias, apunta `INSIGHTBI_ACCESS_DB` a un disco compartido.
-- **Registro de entradas protegido.** `/entradas` pide la clave `ENTRIES_ACCESS_KEY` y guarda una cookie `httpOnly` con un hash. Las IPs se guardan y se muestran enmascaradas (`203.0.*.*`).
+- **Registro de entradas protegido.** `/entradas` pide la clave `ENTRIES_ACCESS_KEY` y guarda una cookie `httpOnly` con un hash. Si la variable no está configurada, se usa una clave integrada que solo existe como hash en el servidor. Las IPs se guardan y se muestran enmascaradas (`203.0.*.*`).
 - **Cabeceras de seguridad.** `next.config.ts` añade CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS, y oculta `X-Powered-By`.
 - **Errores genéricos.** Los detalles de fallos se registran en el servidor, no se devuelven al navegador.
 - **Datos de ejemplo.** `data/insightbi.db` contiene 280 pedidos ficticios. No subas datos reales de clientes a un repo público.
