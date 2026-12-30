@@ -9,7 +9,7 @@ import {
   Send,
   Sparkles,
 } from "lucide-react";
-import type { AiStatus, ScopeInfo } from "@/lib/report-types";
+import type { ScopeInfo } from "@/lib/report-types";
 import { formatNumber, formatShortDate } from "@/lib/format";
 
 export type ChatMessage = {
@@ -42,14 +42,12 @@ function ScopeItem({ label, value, title }: { label: string; value: string; titl
 export default function ChatPanel({
   scope,
   dbError,
-  ai,
   messages,
   loading,
   onAsk,
 }: {
   scope: ScopeInfo | null;
   dbError: string | null;
-  ai: AiStatus;
   messages: ChatMessage[];
   loading: boolean;
   onAsk: (question: string) => void;
@@ -209,15 +207,6 @@ export default function ChatPanel({
           <Send size={17} />
         </button>
       </form>
-      <div className="composer-foot">
-        <span>
-          {ai.configured
-            ? "Plan de consulta y síntesis: NVIDIA NIM"
-            : "Sin NVIDIA_API_KEY: plan y síntesis con reglas locales"}
-        </span>
-        <span>·</span>
-        <span>Cifras: SQLite local</span>
-      </div>
     </section>
   );
 }

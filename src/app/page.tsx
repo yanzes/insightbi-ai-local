@@ -1,10 +1,9 @@
 // Página principal (Server Component). Lee el alcance real de ./data/insightbi.db
-// y el estado de NVIDIA NIM, y los pasa a la UI cliente. No hay rutas /api.
+// y lo pasa a la UI cliente. No hay rutas /api.
 
-import { getAiStatus } from "@/ai/nvidia";
 import Workspace from "@/components/Workspace";
 import { getScope } from "@/db/local-db";
-import type { AiStatus, ScopeInfo } from "@/lib/report-types";
+import type { ScopeInfo } from "@/lib/report-types";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +15,6 @@ export default function HomePage() {
   } catch (err) {
     dbError = err instanceof Error ? err.message : String(err);
   }
-  const ai: AiStatus = getAiStatus();
 
-  return <Workspace scope={scope} dbError={dbError} ai={ai} />;
+  return <Workspace scope={scope} dbError={dbError} />;
 }

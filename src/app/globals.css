@@ -1309,6 +1309,112 @@ code {
   overflow-wrap: anywhere;
 }
 
+/* Prueba de concepto (popup) y registro de entradas */
+
+.nav-pill {
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.nav-pill:hover {
+  border-color: #3b82f6;
+  color: #fff;
+  background: rgba(37, 99, 235, 0.2);
+}
+
+.poc-modal {
+  width: min(480px, 100%);
+}
+
+.poc-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 22px 22px 24px;
+}
+
+.poc-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.poc-body strong {
+  color: #fff;
+}
+
+.poc-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.poc-btn {
+  margin-top: 6px;
+  padding: 10px 22px;
+  font-size: 13.5px;
+}
+
+.entries-page {
+  min-height: 100vh;
+  padding: 28px 24px 40px;
+  background: var(--bg-light);
+}
+
+.entries-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto 16px;
+}
+
+.entries-head h1 {
+  margin: 4px 0 5px;
+  font-size: 24px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.entries-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.entries-head .btn {
+  text-decoration: none;
+}
+
+.entries-card {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.entries-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 34px 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.entries-empty p {
+  margin: 0;
+}
+
 /* Animaciones */
 
 @keyframes spin {

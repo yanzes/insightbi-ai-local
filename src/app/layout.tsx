@@ -4,7 +4,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "InsightBI AI Local",
   description:
-    "Business Intelligence conversacional en local: SQLite embebida y NVIDIA NIM, sin Supabase ni API propia.",
+    "Prueba de concepto de Business Intelligence conversacional: SQLite embebida y NVIDIA NIM, sin Supabase ni API propia.",
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

@@ -1,33 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BarChart3, Clock, Database, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { BarChart3, ListChecks, ShieldAlert } from "lucide-react";
 import { askQuestion } from "@/app/actions";
-import type { AiStatus, ReportData, ScopeInfo } from "@/lib/report-types";
+import type { ReportData, ScopeInfo } from "@/lib/report-types";
 import { formatNumber } from "@/lib/format";
 import ChatPanel, { type ChatMessage } from "./ChatPanel";
 import ReportPanel from "./ReportPanel";
-
-function SessionClock() {
-  const [label, setLabel] = useState("Sesión local");
-  useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      const date = now.toLocaleDateString("es-CO", { day: "2-digit", month: "short" });
-      const time = now.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", hour12: false });
-      setLabel(`Sesión local · ${date} · ${time}`);
-    };
-    update();
-    const id = window.setInterval(update, 15000);
-    return () => window.clearInterval(id);
-  }, []);
-  return (
-    <span className="status-pill" title="Sesión local y hora del equipo">
-      <Clock size={13} />
-      <span className="clock-text">{label}</span>
-    </span>
-  );
-}
 
 let messageCounter = 0;
 function nextId(): string {
@@ -35,19 +15,71 @@ function nextId(): string {
   return `m${Date.now()}-${messageCounter}`;
 }
 
+function ProofOfConceptModal({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="modal-backdrop" role="presentation" onClick={onClose}>
+      <div
+        className="modal poc-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="poc-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="modal-head">
+          <div>
+            <h3 id="poc-title">Prueba de concepto</h3>
+            <p>InsightBI AI Local es una demostración técnica.</p>
+          </div>
+        </div>
+        <div className="modal-body poc-body">
+          <div className="poc-icon">
+            <ShieldAlert size={26} />
+          </div>
+          <p>
+            Esta aplicación es una <strong>prueba de concepto</strong>. Los datos son de ejemplo y las respuestas
+            pueden contener errores. No la uses para decisiones reales de negocio.
+          </p>
+          <p>Cada usuario puede hacer hasta 5 consultas cada 15 minutos.</p>
+          <button type="button" className="btn btn-primary poc-btn" onClick={onClose}>
+            Entendido
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Workspace({
   scope,
   dbError,
-  ai,
 }: {
   scope: ScopeInfo | null;
   dbError: string | null;
-  ai: AiStatus;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [report, setReport] = useState<ReportData | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showPoc, setShowPoc] = useState(false);
   const loadingRef = useRef(false);
+
+  useEffect(() => {
+    try {
+      if (!window.sessionStorage.getItem("insightbi-poc-seen")) {
+        setShowPoc(true);
+      }
+    } catch {
+      setShowPoc(true);
+    }
+  }, []);
+
+  const closePoc = useCallback(() => {
+    setShowPoc(false);
+    try {
+      window.sessionStorage.setItem("insightbi-poc-seen", "1");
+    } catch {
+      // Sin almacenamiento de sesión: se cierra igual.
+    }
+  }, []);
 
   const ask = useCallback(async (question: string) => {
     const q = question.trim();
@@ -60,8 +92,6 @@ export default function Workspace({
       const res = await askQuestion(q);
       if (res.kind === "report") {
         setReport(res.report);
-        const planLabel = res.source === "nvidia" ? "NVIDIA NIM" : "reglas locales";
-        const summaryLabel = res.summarySource === "nvidia" ? "NVIDIA NIM" : "reglas locales";
         setMessages((prev) => [
           ...prev,
           {
@@ -69,7 +99,7 @@ export default function Workspace({
             role: "assistant",
             bullets: res.bullets,
             note: res.note,
-            meta: `Reporte generado · ${formatNumber(res.report.rowCountInScope)} pedidos · Plan: ${planLabel} · Síntesis: ${summaryLabel}`,
+            meta: `Reporte generado · ${formatNumber(res.report.rowCountInScope)} pedidos`,
           },
         ]);
       } else {
@@ -79,8 +109,8 @@ export default function Workspace({
           res.intent === "info"
             ? "Información disponible"
             : res.intent === "out_of_domain"
-              ? "Fuera del dominio de ventas · sin dashboard"
-              : "Sin ventas para esos filtros · sin dashboard";
+              ? "Fuera del dominio de ventas"
+              : "Sin ventas para esos filtros";
         setMessages((prev) => [
           ...prev,
           {
@@ -119,36 +149,22 @@ export default function Workspace({
             <BarChart3 size={18} />
           </span>
           <span className="brand-name">InsightBI AI</span>
-          <span className="brand-tag">Local</span>
+          <span className="brand-tag">Prueba de concepto</span>
         </div>
         <div className="topbar-status">
-          <SessionClock />
-          <span className="status-pill db" title="Base SQLite embebida en el proyecto">
-            <span className={`dot ${dbError ? "off" : "on"}`} />
-            <Database size={13} />
-            <span className="pill-text">
-              SQLite · <code>./data/insightbi.db</code>
-            </span>
-          </span>
-          <span
-            className={`status-pill ai ${ai.configured ? "on" : "off"}`}
-            title={
-              ai.configured
-                ? `Proveedor de IA: NVIDIA NIM (${ai.model})`
-                : "NVIDIA_API_KEY no configurada: se usa el modo determinista de reglas locales"
-            }
-          >
-            <span className={`dot ${ai.configured ? "on" : "off"}`} />
-            <Sparkles size={13} />
-            <span className="pill-text">{ai.providerLabel}</span>
-          </span>
+          <Link href="/entradas" className="status-pill nav-pill">
+            <ListChecks size={13} />
+            <span>Registro de entradas</span>
+          </Link>
         </div>
       </header>
 
       <div className="split">
-        <ChatPanel scope={scope} dbError={dbError} ai={ai} messages={messages} loading={loading} onAsk={ask} />
+        <ChatPanel scope={scope} dbError={dbError} messages={messages} loading={loading} onAsk={ask} />
         <ReportPanel report={report} dbError={dbError} />
       </div>
+
+      {showPoc && <ProofOfConceptModal onClose={closePoc} />}
     </div>
   );
 }

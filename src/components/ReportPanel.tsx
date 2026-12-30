@@ -6,7 +6,6 @@ import {
   Download,
   FileText,
   Receipt,
-  ShieldCheck,
   Table2,
   Trophy,
 } from "lucide-react";
@@ -309,21 +308,7 @@ export default function ReportPanel({ report, dbError }: { report: ReportData | 
                 <FileText size={32} />
               </div>
               <h2>Los reportes aparecerán aquí</h2>
-              <p>
-                Haz una pregunta en el panel izquierdo para generar un reporte con KPIs, gráficos y tablas calculados
-                directamente desde <code>./data/insightbi.db</code>.
-              </p>
-              <div className="empty-hints">
-                <span>
-                  <Database size={13} /> SQLite local
-                </span>
-                <span>
-                  <ShieldCheck size={13} /> Solo consultas de lectura
-                </span>
-                <span>
-                  <Table2 size={13} /> Exportable a HTML
-                </span>
-              </div>
+              <p>Haz una pregunta en el panel izquierdo para generar un reporte con KPIs, gráficos y tablas.</p>
             </>
           )}
         </div>
@@ -341,8 +326,7 @@ export default function ReportPanel({ report, dbError }: { report: ReportData | 
             <div className="eyebrow">Reporte BI</div>
             <h1>{report.title}</h1>
             <div className="report-meta">
-              Actualizado: {report.generatedAtLabel} · Fuente: <code>{report.dbPath}</code> ·{" "}
-              {formatNumber(report.rowCountInScope)} pedidos analizados
+              Actualizado: {report.generatedAtLabel} · {formatNumber(report.rowCountInScope)} pedidos analizados
             </div>
             {report.filterSummary.length > 0 && (
               <div className="chips">
@@ -445,21 +429,11 @@ export default function ReportPanel({ report, dbError }: { report: ReportData | 
           <div className="card-head">
             <div>
               <h3>Detalle de Productos</h3>
-              <p>
-                Agregado desde la tabla <code>sales</code> de {report.dbPath}
-              </p>
+              <p>Ingresos, unidades y participación por producto</p>
             </div>
-            <span className="card-tag">
-              <ShieldCheck size={13} /> Verificado contra SQLite
-            </span>
           </div>
           <ProductTable report={report} />
         </section>
-
-        <p className="report-foot">
-          Cifras calculadas por SQLite local ({report.dbPath}). El modelo de IA solo traduce la pregunta a un plan de
-          consulta y redacta la síntesis; nunca calcula números ni inventa un dashboard.
-        </p>
       </div>
     </main>
   );

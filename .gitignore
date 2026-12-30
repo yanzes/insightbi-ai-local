@@ -5,6 +5,8 @@ next-env.d.ts
 *.tsbuildinfo
 .env*.local
 .env.local
+data/access-log.db
+data/access-log.db-*
 .env
 .env.*
 !.env.local.example

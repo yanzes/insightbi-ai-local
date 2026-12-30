@@ -2,8 +2,8 @@
 // En Vercel cada instancia (función serverless) tiene su propio contador:
 // frena ráfagas sencillas y abuso casual, pero no es un límite global.
 
-const WINDOW_MS = 60_000;
-const MAX_REQUESTS = 15;
+const WINDOW_MS = 15 * 60_000;
+const MAX_REQUESTS = 5;
 const MAX_ENTRIES = 5000;
 
 type Bucket = { count: number; resetAt: number };
