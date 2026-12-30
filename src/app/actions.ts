@@ -7,8 +7,52 @@
 import { headers } from "next/headers";
 import { answerQuestion } from "@/ai/assistant";
 import type { AskResult } from "@/lib/report-types";
-import { checkRateLimit, clientKeyFromHeaders } from "@/lib/rate-limit";
-import { recordEntry } from "@/lib/access-log";
+import { clientKeyFromHeaders } from "@/lib/rate-limit";
+import { checkLoginRateLimit, checkRateLimit, recordEntry } from "@/lib/access-log";
+import {
+  MAX_KEY_LENGTH,
+  clearEntriesUnlocked,
+  entriesProtectionConfigured,
+  setEntriesUnlocked,
+  verifyEntriesKey,
+} from "@/lib/entries-auth";
+
+export type UnlockResult = { ok: boolean; message: string };
+
+/** Desbloquea el registro de entradas con la clave del servidor (ENTRIES_ACCESS_KEY). */
+export async function unlockEntries(password: string): Promise<UnlockResult> {
+  try {
+    if (!entriesProtectionConfigured()) {
+      return { ok: false, message: "El registro está bloqueado en el servidor." };
+    }
+    const requestHeaders = await headers();
+    const userKey = clientKeyFromHeaders(requestHeaders);
+    const limit = checkLoginRateLimit(userKey);
+    if (!limit.allowed) {
+      const minutes = Math.max(1, Math.ceil(limit.retryAfterSeconds / 60));
+      return {
+        ok: false,
+        message: `Demasiados intentos. Inténtalo de nuevo en ${minutes} minuto${minutes === 1 ? "" : "s"}.`,
+      };
+    }
+    if (
+      typeof password !== "string" ||
+      password.trim().length > MAX_KEY_LENGTH ||
+      !verifyEntriesKey(password)
+    ) {
+      return { ok: false, message: "Clave incorrecta." };
+    }
+    await setEntriesUnlocked();
+    return { ok: true, message: "" };
+  } catch {
+    return { ok: false, message: "No pude validar la clave. Inténtalo de nuevo." };
+  }
+}
+
+/** Cierra la sesión del registro de entradas. */
+export async function lockEntries(): Promise<void> {
+  await clearEntriesUnlocked();
+}
 
 const MAX_QUESTION_LENGTH = 500;
 

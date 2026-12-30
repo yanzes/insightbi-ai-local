@@ -13,7 +13,9 @@ export default function HomePage() {
   try {
     scope = getScope();
   } catch (err) {
-    dbError = err instanceof Error ? err.message : String(err);
+    // El detalle queda solo en los logs del servidor; no se envía al navegador.
+    console.error("[home]", err);
+    dbError = "No se pudo leer la base local de ventas. Revisa la configuración del servidor.";
   }
 
   return <Workspace scope={scope} dbError={dbError} />;

@@ -61,11 +61,6 @@ export function normalizeText(value: string): string {
     .trim();
 }
 
-function shortError(err: unknown): string {
-  const msg = err instanceof Error ? err.message : String(err);
-  return msg.replace(/\s+/g, " ").slice(0, 160);
-}
-
 function emptyFilters(): PlanFilters {
   return { dateFrom: null, dateTo: null, product: null, category: null, customer: null, segment: null };
 }
@@ -373,8 +368,8 @@ async function callNvidia(messages: ChatMessage[], options: { temperature: numbe
   });
 
   if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`NVIDIA NIM respondió HTTP ${res.status}: ${body.replace(/\s+/g, " ").slice(0, 140)}`);
+    // El cuerpo de la respuesta puede traer detalles internos: no se guarda ni se muestra.
+    throw new Error(`NVIDIA NIM respondió HTTP ${res.status}`);
   }
 
   const data = (await res.json()) as { choices?: { message?: { content?: unknown } }[] };
@@ -472,7 +467,8 @@ export async function planQuestion(question: string): Promise<PlanResult> {
     if (plan.intent === "out_of_domain") plan.message = DEFAULT_OUT_OF_DOMAIN_MESSAGE;
     return { plan, source: "nvidia", note: null };
   } catch (err) {
-    return fallback(`NVIDIA NIM no respondió (${shortError(err)}). Usé el planificador local de reglas.`);
+    console.error("[nvidia:plan]", err);
+    return fallback("NVIDIA NIM no respondió. Usé el planificador local de reglas.");
   }
 }
 
@@ -644,7 +640,8 @@ export async function summarizeReport(question: string, report: ReportData): Pro
     if (bullets.length === 0) throw new Error("NVIDIA NIM no devolvió viñetas");
     return { bullets, source: "nvidia", note: null };
   } catch (err) {
-    return fallback(`Resumen redactado con reglas locales (NVIDIA NIM no respondió: ${shortError(err)}).`);
+    console.error("[nvidia:summary]", err);
+    return fallback("Resumen redactado con reglas locales (NVIDIA NIM no respondió).");
   }
 }
 

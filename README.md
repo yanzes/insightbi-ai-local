@@ -48,6 +48,10 @@ NVIDIA_API_KEY=nvapi-...
 NVIDIA_MODEL=qwen/qwen4-35b-a3b
 # Opcional: otro endpoint compatible.
 # NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+# Clave para ver /entradas (mínimo 8 caracteres). Sin ella, el registro queda bloqueado.
+ENTRIES_ACCESS_KEY=cambia-esta-clave
+# Opcional: ruta de la base SQLite del registro y del límite de consultas.
+# INSIGHTBI_ACCESS_DB=/ruta/compartida/access-log.db
 ```
 
 La clave se obtiene en <https://build.nvidia.com>. La app llama a `https://integrate.api.nvidia.com/v1/chat/completions` con `Authorization: Bearer $NVIDIA_API_KEY`. El estado del proveedor se muestra en la topbar: `NVIDIA NIM · <modelo>` o `NVIDIA NIM · modo reglas local`.
@@ -158,7 +162,8 @@ Comprueba, entre otras cosas: que el validador bloquee escritura y `PRAGMA`; que
 - **La clave de NVIDIA vive solo en el servidor.** Se lee con `process.env.NVIDIA_API_KEY` dentro de `src/ai/nvidia.ts`, que solo ejecuta la Server Action. No tiene prefijo `NEXT_PUBLIC_`, nunca se envía al navegador y no se imprime en la UI ni en los errores.
 - **`.env.local` no se sube al repo.** `.gitignore` excluye `.env`, `.env.local` y `.env.*` (solo se versiona `.env.local.example` con la clave vacía). En Vercel la clave se configura como variable de entorno del proyecto.
 - **Solo lectura en la base.** SQLite se abre con `readonly: true` y `query_only = ON`; las consultas se construyen con filtros parametrizados y el `sql` que propone el modelo nunca se ejecuta.
-- **Límite de peticiones por visitante.** `askQuestion` limita a 15 preguntas por minuto por IP para reducir el consumo de la clave de NVIDIA. En Vercel el contador es por instancia (no es un límite global). Para un límite estricto, usa Vercel Firewall o un almacén compartido.
+- **Límite de consultas compartido.** `askQuestion` permite 5 consultas cada 15 minutos por IP. El contador se guarda en la tabla `rate_limits` de la base del registro (`data/access-log.db` en local, `/tmp/insightbi-access.db` en Vercel o la ruta de `INSIGHTBI_ACCESS_DB`). Todas las instancias que usen el mismo archivo comparten el límite. En Vercel `/tmp` es efímero y propio de cada instancia; para compartir el límite entre instancias, apunta `INSIGHTBI_ACCESS_DB` a un disco compartido.
+- **Registro de entradas protegido.** `/entradas` pide la clave `ENTRIES_ACCESS_KEY` y guarda una cookie `httpOnly` con un hash. Las IPs se guardan y se muestran enmascaradas (`203.0.*.*`).
 - **Cabeceras de seguridad.** `next.config.ts` añade CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS, y oculta `X-Powered-By`.
 - **Errores genéricos.** Los detalles de fallos se registran en el servidor, no se devuelven al navegador.
 - **Datos de ejemplo.** `data/insightbi.db` contiene 280 pedidos ficticios. No subas datos reales de clientes a un repo público.
@@ -186,4 +191,4 @@ npx vercel --prod
 
 - Si NVIDIA devuelve un JSON inválido o falla la red, la app aplica el respaldo local (planificador de reglas) y lo indica en el chat.
 - El planificador de reglas locales reconoce español básico (meses, trimestres, nombres de producto, categoría, cliente, segmento y año); preguntas más libres dependen de NVIDIA NIM.
-- El límite de peticiones es por instancia del servidor; no comparte estado entre instancias de Vercel.
+- En Vercel la base del registro y del límite vive en `/tmp`, que es efímero y propio de cada instancia. El límite se comparte solo si `INSIGHTBI_ACCESS_DB` apunta a un almacenamiento compartido.
