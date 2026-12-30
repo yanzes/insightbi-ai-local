@@ -114,6 +114,82 @@ function hashRateKey(scope: string, key: string): string {
   return crypto.createHash("sha256").update(`${scope}:${String(key)}`).digest("hex");
 }
 
+// ---------------------------------------------------------------------------
+// Límite compartido con Redis (Upstash REST / Vercel KV)
+// ---------------------------------------------------------------------------
+// En Vercel el archivo SQLite de /tmp es temporal y propio de cada instancia.
+// Si hay un Redis configurado (UPSTASH_REDIS_REST_URL/TOKEN o KV_REST_API_URL/TOKEN),
+// el contador vive ahí y se comparte entre todas las instancias.
+
+type SharedConfig = { url: string; token: string };
+
+type SharedWarnGlobal = typeof globalThis & { __insightbiSharedWarned?: boolean };
+
+function sharedConfig(): SharedConfig | null {
+  const url = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "").trim();
+  const token = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || "").trim();
+  if (!url || !token) return null;
+  return { url: url.replace(/\/+$/, ""), token };
+}
+
+// Script atómico: incrementa el contador y fija la expiración solo en el primer incremento.
+// Devuelve [count, pttl].
+const FIXED_WINDOW_SCRIPT = [
+  "local count = redis.call('INCR', KEYS[1])",
+  "if count == 1 then redis.call('PEXPIRE', KEYS[1], ARGV[1]) end",
+  "local ttl = redis.call('PTTL', KEYS[1])",
+  "if ttl < 0 then redis.call('PEXPIRE', KEYS[1], ARGV[1]); ttl = tonumber(ARGV[1]) end",
+  "return {count, ttl}",
+].join("\n");
+
+async function checkRateLimitShared(
+  hashedKey: string,
+  max: number,
+  windowMs: number,
+): Promise<RateLimitResult | null> {
+  const config = sharedConfig();
+  if (!config) {
+    if (process.env.VERCEL) {
+      const g = globalThis as SharedWarnGlobal;
+      if (!g.__insightbiSharedWarned) {
+        g.__insightbiSharedWarned = true;
+        console.warn(
+          "[rate-limit] Sin Redis compartido configurado: el límite usa SQLite en /tmp y no se comparte entre instancias.",
+        );
+      }
+    }
+    return null;
+  }
+
+  try {
+    const res = await fetch(config.url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${config.token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(["EVAL", FIXED_WINDOW_SCRIPT, "1", hashedKey, String(windowMs)]),
+      signal: AbortSignal.timeout(2500),
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`Redis respondió HTTP ${res.status}`);
+    const data = (await res.json()) as { result?: unknown };
+    const result = Array.isArray(data.result) ? data.result : null;
+    const count = Number(result?.[0]);
+    const ttl = Number(result?.[1]);
+    if (!Number.isFinite(count) || count <= 0) throw new Error("Respuesta de Redis inválida");
+    if (count > max) {
+      const waitMs = Number.isFinite(ttl) && ttl > 0 ? ttl : windowMs;
+      return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil(waitMs / 1000)) };
+    }
+    return { allowed: true, retryAfterSeconds: 0 };
+  } catch (err) {
+    console.error("[rate-limit-shared]", err);
+    // Si Redis falla, se usa el respaldo local para no dejar el chat sin límite.
+    return null;
+  }
+}
+
 function checkRateLimitStored(hashedKey: string, max: number, windowMs: number): RateLimitResult {
   try {
     const db = getLogDb();
@@ -148,12 +224,19 @@ function checkRateLimitStored(hashedKey: string, max: number, windowMs: number):
   }
 }
 
-// Límite de 5 consultas cada 15 minutos, guardado en la base para compartirlo entre instancias.
-export function checkRateLimit(key: string): RateLimitResult {
-  return checkRateLimitStored(hashRateKey("ask", key), MAX_REQUESTS, WINDOW_MS);
+// Límite de 5 consultas cada 15 minutos. Usa Redis compartido si está configurado;
+// si no, la base SQLite local (con respaldo en memoria).
+export async function checkRateLimit(key: string): Promise<RateLimitResult> {
+  const hashed = hashRateKey("ask", key);
+  const shared = await checkRateLimitShared(hashed, MAX_REQUESTS, WINDOW_MS);
+  if (shared) return shared;
+  return checkRateLimitStored(hashed, MAX_REQUESTS, WINDOW_MS);
 }
 
 // Límite de intentos de acceso a /entradas: 5 intentos cada 15 minutos por IP.
-export function checkLoginRateLimit(key: string): RateLimitResult {
-  return checkRateLimitStored(hashRateKey("login", key), LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW_MS);
+export async function checkLoginRateLimit(key: string): Promise<RateLimitResult> {
+  const hashed = hashRateKey("login", key);
+  const shared = await checkRateLimitShared(hashed, LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW_MS);
+  if (shared) return shared;
+  return checkRateLimitStored(hashed, LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW_MS);
 }
