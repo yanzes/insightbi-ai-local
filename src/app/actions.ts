@@ -27,7 +27,7 @@ export async function unlockEntries(password: string): Promise<UnlockResult> {
     }
     const requestHeaders = await headers();
     const userKey = clientKeyFromHeaders(requestHeaders);
-    const limit = await checkLoginRateLimit(userKey);
+    const limit = checkLoginRateLimit(userKey);
     if (!limit.allowed) {
       const minutes = Math.max(1, Math.ceil(limit.retryAfterSeconds / 60));
       return {
@@ -80,7 +80,7 @@ export async function askQuestion(question: string): Promise<AskResult> {
 
     const requestHeaders = await headers();
     const userKey = clientKeyFromHeaders(requestHeaders);
-    const limit = await checkRateLimit(userKey);
+    const limit = checkRateLimit(userKey);
     if (!limit.allowed) {
       logEntry(userKey, clean, "límite alcanzado");
       const minutes = Math.max(1, Math.ceil(limit.retryAfterSeconds / 60));
